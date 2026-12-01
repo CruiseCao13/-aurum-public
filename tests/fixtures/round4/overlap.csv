@@ -1,0 +1,2 @@
+institution,account_id,reference,activity_date,posted_date,value_date,currency,amount,type,description,counterparty,transfer_ref
+POSB,overseas,SYN-PUR-1,2026-10-30,2026-11-02,2026-11-02,SGD,-12.43,expense,Card purchase depot,,
