@@ -1,0 +1,50 @@
+name: Public preview build
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Build demo
+        run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aurum-demo-preview
+          path: dist/
+          if-no-files-found: error
+      - name: Build local encrypted ledger
+        run: npm run build:local
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aurum-local-preview
+          path: dist/
+          if-no-files-found: error
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
