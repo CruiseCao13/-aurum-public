@@ -1,0 +1,3 @@
+date,account_id,type,amount,note,category
+2026-11-25,everyday,income,250.00,Synthetic overtime,overtime
+2026-11-25,everyday,expense,12.50,Synthetic transport,transport

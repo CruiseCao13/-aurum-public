@@ -1,0 +1,19 @@
+{
+  "format": "aurum-payroll-v1",
+  "institution": "SYNTH-PAY",
+  "account": "everyday",
+  "slip": {
+    "id": "SYNTH-SLIP-110",
+    "currency": "SGD",
+    "paidOn": {"date": "2026-11-02"},
+    "bankReference": "SYN-SAL-110",
+    "gross": "39221",
+    "net": "37421",
+    "lines": [
+      {"type":"base","workMonth":"2026-10","paid":"30000"},
+      {"type":"overtime","workMonth":"2026-08","worked":{"date":"2026-08-21"},"hours":"3.25","multiplier":"1.50","rate":"10.0","calculated":"48.75","paid":"4875"},
+      {"type":"offDayOvertime","workMonth":"2026-09","hours":"2.31","multiplier":"2.0","rate":"9.407","calculated":"43.46034","paid":"4346"},
+      {"type":"deduction","workMonth":"2026-10","paid":"1800"}
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+institution,account_id,reference,activity_date,posted_date,value_date,currency,amount,type,description,counterparty,transfer_ref
+SYNTH-POSB,everyday,SYN-SAL-110,2026-11-02,2026-11-02,2026-11-02,SGD,374.21,salary,Synthetic payroll,,
+SYNTH-POSB,everyday,SYN-SHOP-101,2026-11-05,2026-11-07,2026-11-07,SGD,-12.43,expense,Synthetic depot,,
+SYNTH-POSB,everyday,SYN-SHOP-102,2026-11-05,2026-11-07,2026-11-07,SGD,-12.43,expense,Synthetic depot,,
+SYNTH-POSB,everyday,SYN-TR-OUT,2026-10-31,2026-10-31,2026-10-31,SGD,-75.00,transfer,Synthetic reserve transfer,reserve,SYN-X7
+SYNTH-OCBC,reserve,SYN-TR-IN,2026-10-31,2026-11-03,2026-11-03,SGD,75.00,transfer,Synthetic reserve transfer,everyday,SYN-X7
+SYNTH-OCBC,reserve,SYN-I-214,2026-11-05,2026-11-05,2026-11-05,SGD,2.19,interest,Synthetic interest,,
+SYNTH-POSB,everyday,SYN-UNK-216,2026-11-05,2026-11-05,,SGD,-19.75,unknown,Unclassified synthetic debit,,
