@@ -1,0 +1,3 @@
+# Contributing
+
+Start with Issue #1. Fork this repository and create a focused branch. Describe the observed behavior, expected behavior, reproduction, proposed root cause and test evidence. Open a pull request; no direct write access to the maintainer's repository is required. Keep changes small and preserve exact monetary arithmetic, explicit import confirmation and duplicate prevention. Use synthetic fixtures only. Distinguish source review, automated tests, physical iPhone tests and real document validation. Do not add deployment credentials, personal documents, or private service identifiers. The maintainer reviews and merges changes. Compensation is not implied; discuss scope privately if necessary.

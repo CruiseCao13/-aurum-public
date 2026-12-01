@@ -1,0 +1,3 @@
+# Third-party notices
+
+This partial review snapshot retains notices for Fuse.js (Apache-2.0), Mozilla PDF.js (Apache-2.0), bank_statement_parser (MIT) and Actual Budget (MIT) in public/licenses/. The original bank-layout implementation adapted row-boundary/header mapping from bank_statement_parser at commit 5ffeade0; its upstream license is retained. The original import design also adapted strict ID checking from Actual Budget at bdfe00f0. The copied modules reference React, Lucide and Zod; dependency licenses apply separately. The MIT license for original Aurum code does not relicense upstream code or grant rights to market data. Full dependency and distribution review is required before a complete release.
