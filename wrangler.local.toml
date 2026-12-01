@@ -1,0 +1,19 @@
+name = "aurum-isolated-local"
+compatibility_date = "2026-11-01"
+main = "src/server/worker.ts"
+workers_dev = false
+preview_urls = false
+assets = { directory = "./dist", binding = "ASSETS", run_worker_first = true }
+
+[[d1_databases]]
+binding = "LEDGER"
+database_name = "aurum-local-synthetic"
+database_id = "00000000-0000-4000-8000-000000000001"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "PRIVATE_FILES"
+bucket_name = "aurum-local-synthetic"
+
+[vars]
+APP_ORIGIN = "http://127.0.0.1:3195"
