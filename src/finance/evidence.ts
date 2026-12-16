@@ -193,6 +193,7 @@ export async function prepareEvidenceFile(file:EvidenceFile,at:string,step:(step
           capture?.(lines.map(line=>line.cells.map(cell=>cell.text)));
         }:undefined,trace?count=>{trace.pages=count;}:undefined).catch(error=>{
           const code=error instanceof Error?error.message:'';
+          if(code==='incompletePdfText') throw new EvidenceReadError('pdf_bank_layout');
           if(capture&&(readable||error?.name==='PasswordException')) return null;
           throw new EvidenceReadError(code==='pdfWorkerFailed'?'pdf_start_failed':code==='documentTimeout'?'pdf_timeout':
             code==='documentTooLong'?'pdf_limit':error?.name==='PasswordException'?'pdf_password':
