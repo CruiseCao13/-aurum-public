@@ -112,6 +112,7 @@ export function bankRows(csv:string): BankRow[] {
   const rows=data.map(item=>{
     if(item.length!==12+(extended?2:0)+(timed?7:0)) throw new Error('invalidEvidence');
     const [institution,account,reference,activity,posted,value,currency,amount,type,description,counterparty,transferRef]=item;
+    if(!reference.trim()||reference!==reference.trim()) throw new Error('invalidEvidence');
     const [rate,source]=extended?item.slice(12,14):[];
     const [activityTime,activityZone,postedTime,postedZone,settledDay,settledTime,settledZone]=timed?item.slice(extended?14:12):[];
     return row.parse({institution,account,reference,activity:at(activity,activityTime,activityZone),posted,value:value||undefined,
