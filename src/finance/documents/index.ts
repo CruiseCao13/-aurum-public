@@ -10,9 +10,9 @@ export async function extractPdf(bytes:ArrayBuffer,workerUrl?:string,ready?:()=>
   let pageCount=0;
   const lines = await pdfLines(bytes,ready,count=>{pageCount=count;pages?.(count);});
   textLayer?.(lines.length>0);
-  layout?.(lines);
   const covered=new Set(lines.map(line=>line.page));
   if(lines.length&&covered.size!==pageCount) throw new Error('incompletePdfText');
+  layout?.(lines);
   return extractDocumentLines(lines);
 }
 
