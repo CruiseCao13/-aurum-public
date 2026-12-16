@@ -70,6 +70,12 @@ export function mappedAmount(input:string) {
   if(!/^[+-]?(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?$/.test(value)) throw new Error('mapping_invalid');
   return String(parseAmount(value.replace(/^\+/,'').replaceAll(',','')));
 }
+export function mappedSplitAmount(debit:string,credit:string) {
+  const d=debit.trim()?BigInt(mappedAmount(debit)):0n;
+  const c=credit.trim()?BigInt(mappedAmount(credit)):0n;
+  if(d<0n||c<0n||(d>0n)===(c>0n)) throw new Error('mapping_invalid');
+  return String(c-d);
+}
 export function mappedDate(input:string,order:'printed'|'day-first'|'month-first') {
   const text=input.trim();
   if(order!=='printed') {
