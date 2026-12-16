@@ -1,7 +1,7 @@
 import Papa from 'papaparse';
 import {useState,type FormEvent} from 'react';
 import {asDecimal,currencies,type Currency} from './core.ts';
-import {manualDocument,mappedAmount,mappedDate,mappingInput,type MappingInput} from './finance/manual-mapping.ts';
+import {manualDocument,mappedAmount,mappedSplitAmount,mappedDate,mappingInput,type MappingInput} from './finance/manual-mapping.ts';
 import type {EvidenceDocument} from './finance/evidence.ts';
 import type {JournalAccount} from './finance/journal.ts';
 import type {Translate} from './WorkspaceForms.tsx';
@@ -31,10 +31,7 @@ export function ManualStatementMapping({source,doc,chart,tr,value,save}:{source?
         failedAt=first+i;
         const date=mappedDate(cell(line,'date'),get('dateOrder') as 'printed'|'day-first'|'month-first');
         const credit=cell(line,'credit'),debit=cell(line,'debit');
-        if(mode==='split'&&(!credit&&!debit||Boolean(credit)&&Boolean(debit))) throw new Error('mapping_invalid');
-        const amount=mode==='signed'?mappedAmount(cell(line,'amount')):
-          String(credit?BigInt(mappedAmount(credit)):-BigInt(mappedAmount(debit)));
-        if(mode==='split'&&(credit?BigInt(amount)<=0n:BigInt(amount)>=0n)) throw new Error('mapping_invalid');
+        const amount=mode==='signed'?mappedAmount(cell(line,'amount')):mappedSplitAmount(debit,credit);
         const recorded=cell(line,'kind').toLowerCase();
         if(recorded&&!types.has(recorded)) throw new Error('mapping_invalid');
         return {date,amount,description:cell(line,'description'),reference:cell(line,'reference'),type:recorded||'unknown',
